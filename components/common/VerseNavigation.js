@@ -19,6 +19,9 @@ const VerseNavigationButton = ({ surah, prev, verseNumber, ariaLabel }) => {
           as={`/${surah.id}/${nextVerseNumber}`}
           className="button"
           aria-label={ariaLabel}
+          onClick={(e) => {
+            e.currentTarget.blur();
+          }}
         >
           <span className="icon">
             {prev ? (
