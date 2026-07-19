@@ -14,6 +14,16 @@ import styled from "styled-components";
 
 import Button from "@components/common/Button";
 
+function ensureWrappedQuotes(text) {
+  const hasStartQuote = /^["]/.test(text);
+  const hasEndQuote = /["]$/.test(text);
+
+  const start = hasStartQuote ? '' : '"';
+  const end = hasEndQuote ? '' : '"';
+
+  return `${start}${text}${end}`;
+}
+
 const SC = styled.div`
   div {
     display: flex !important;
@@ -21,7 +31,7 @@ const SC = styled.div`
 `;
 
 const Share = (props) => {
-  const { url, verse } = props;
+  const { url, verse, surahName, verseNumber } = props;
   const { t } = useTranslation("common");
   const href = `${t("seo__base_url")}${url}`;
   const [urlCopied, setUrlCopied] = useState(false);
@@ -48,7 +58,7 @@ const Share = (props) => {
                       setVerseCopied(false);
                     }, 3500);
                   }}
-                  text={verse}
+                  text={`${ensureWrappedQuotes(verse)} ${surahName}-${verseNumber}`}
                   aria-label={t("share__copy_verse")}
                 >
                   <li>

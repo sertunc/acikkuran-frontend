@@ -598,6 +598,8 @@ const Verse = (props) => {
                         <Share
                           url={url}
                           verse={translation?.text?.replace(/\[.*?\]/g, "")}
+                          surahName={surahName}
+                          verseNumber={verse.number}
                         />
                       </div>
                     </div>
